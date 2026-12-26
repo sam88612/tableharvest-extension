@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TableHarvest — Export Webpage Data</title>
+  <link rel="stylesheet" href="./popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">⊞</div>
+        <div>
+          <h1>TableHarvest</h1>
+          <span class="tagline">Webpage Tables &amp; Lists → Excel / CSV</span>
+        </div>
+      </div>
+      <button id="btnRescan" class="icon-btn" title="Rescan current page">↻</button>
+    </header>
+
+    <section class="controls">
+      <div class="row-select">
+        <select id="datasetSelect" aria-label="Detected Dataset"></select>
+        <button id="btnHighlight" class="ghost-btn" title="Highlight on page">🎯 Locate</button>
+      </div>
+
+      <div class="filter-row">
+        <input type="search" id="searchInput" placeholder="Filter rows (e.g. price, keyword)..." />
+        <label class="toggle-chip" title="Remove completely empty rows">
+          <input type="checkbox" id="chkClean" checked /> Clean
+        </label>
+        <label class="toggle-chip" title="Append hyperlink URLs inside cells">
+          <input type="checkbox" id="chkUrls" /> URLs
+        </label>
+      </div>
+    </section>
+
+    <section class="meta-bar">
+      <span id="summaryText">Scanning active tab...</span>
+      <span class="hint">Click any column header to toggle</span>
+    </section>
+
+    <main class="preview-wrap" id="previewWrap">
+      <div class="empty-state" id="emptyState">Scanning webpage for tables &amp; structured lists...</div>
+      <table id="previewTable" class="preview-table hidden"></table>
+    </main>
+
+    <footer class="export-bar">
+      <button id="btnCopyTsv" class="primary-btn">📋 Copy for Sheets/Excel</button>
+      <button id="btnExportXls" class="action-btn">⬇ Excel (.xls)</button>
+      <button id="btnExportCsv" class="action-btn">⬇ CSV</button>
+      <button id="btnExportJson" class="action-btn">⬇ JSON</button>
+    </footer>
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script type="module" src="./src/popup.js"></script>
+</body>
+</html>
