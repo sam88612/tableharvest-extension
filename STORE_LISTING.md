@@ -4,7 +4,7 @@
 TableHarvest — Webpage Table & List to Excel / CSV
 
 ## Short Description (132 chars max)
-Auto-detect any HTML table, product list, or email directory on any webpage and export clean Excel, CSV, or Google Sheets in 1 click.
+Auto-detect webpage tables, product lists, and emails, then export clean Excel, CSV, JSON, or Google Sheets in 1 click.
 
 ## Category
 Productivity / Workflow & Planning
